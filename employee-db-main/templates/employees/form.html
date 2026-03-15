@@ -1,0 +1,67 @@
+{% extends "base.html" %} {% block title %}{% if mode == 'add' %}Add Employee{% else %}Edit Employee{% endif %}{% endblock %} {% block content %}
+<div style="max-width: 640px; margin: 0 auto">
+	<h1 style="font-size: 22px; font-weight: 700; color: #111827; margin-bottom: 24px">{% if mode == 'add' %}Add Employee{% else %}Edit Employee{% endif %}</h1>
+
+	<div class="card" style="padding: 28px 32px">
+		<form method="POST">
+			{{ form.hidden_tag() }}
+
+			<div class="form-section">
+				<h3>Identity</h3>
+				<div class="form-group">
+					{{ form.name.label }} {{ form.name() }} {% for error in form.name.errors %}
+					<span class="field-error">{{ error }}</span>
+					{% endfor %}
+				</div>
+
+				<div class="form-group">
+					{{ form.email.label }} {{ form.email() }} {% for error in form.email.errors %}
+					<span class="field-error">{{ error }}</span>
+					{% endfor %}
+				</div>
+			</div>
+
+			<div class="form-section">
+				<h3>Role</h3>
+				<div class="form-group">
+					{{ form.department.label }} {{ form.department() }} {% for error in form.department.errors %}
+					<span class="field-error">{{ error }}</span>
+					{% endfor %}
+				</div>
+
+				<div class="form-group">
+					{{ form.job_title.label }} {{ form.job_title() }} {% for error in form.job_title.errors %}
+					<span class="field-error">{{ error }}</span>
+					{% endfor %}
+				</div>
+			</div>
+
+			<div class="form-section">
+				<h3>Employment</h3>
+				<div class="form-group">
+					{{ form.salary.label }} {{ form.salary() }} {% for error in form.salary.errors %}
+					<span class="field-error">{{ error }}</span>
+					{% endfor %}
+				</div>
+
+				<div class="form-group">
+					{{ form.phone_number.label }} {{ form.phone_number() }} {% for error in form.phone_number.errors %}
+					<span class="field-error">{{ error }}</span>
+					{% endfor %}
+				</div>
+
+				<div class="form-group">
+					{{ form.hire_date.label }} {{ form.hire_date() }} {% for error in form.hire_date.errors %}
+					<span class="field-error">{{ error }}</span>
+					{% endfor %}
+				</div>
+			</div>
+
+			<div class="form-actions">
+				<button type="submit" class="btn-primary">{% if mode == 'add' %}Add Employee{% else %}Save Changes{% endif %}</button>
+				<a href="{{ url_for('main.employee_list') }}" style="font-size: 13px; color: #6b7280; text-decoration: none">Cancel</a>
+			</div>
+		</form>
+	</div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %} {% block title %}Delete Employee{% endblock %} {% block content %}
+<div class="delete-card" style="max-width: 500px; margin: 40px auto; background: white; border-radius: 8px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); border-top: 4px solid #dc2626; padding: 32px; text-align: center">
+	<div style="font-size: 2.5rem; margin-bottom: 16px">⚠️</div>
+	<h2 style="font-size: 18px; font-weight: 700; color: #111827; margin-bottom: 8px">Delete Employee</h2>
+	<p style="font-size: 14px; color: #6b7280; margin-bottom: 4px">You are about to permanently delete <strong>{{ employee.name }}</strong>.</p>
+	<p style="font-size: 13px; color: #9ca3af; margin-bottom: 28px">This action cannot be undone.</p>
+
+	<div class="delete-actions" style="display: flex; gap: 12px; justify-content: center">
+		<form method="POST" action="{{ url_for('main.confirm_delete_employee', id=employee.id) }}" style="display: inline">
+			{{ form.hidden_tag() }}
+			<button type="submit" style="background: #dc2626; color: white; border: none; padding: 9px 20px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer">Delete</button>
+		</form>
+		<a href="{{ url_for('main.employee_list') }}" style="background: #f1f5f9; color: #374151; border: 1px solid #e2e8f0; padding: 9px 20px; border-radius: 6px; font-size: 13px; font-weight: 600; text-decoration: none; display: inline-block">Cancel</a>
+	</div>
+</div>
+{% endblock %}

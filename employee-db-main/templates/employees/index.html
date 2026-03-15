@@ -1,0 +1,63 @@
+{% extends "base.html" %} {% block content %}
+<div class="page-header">
+	<div>
+		<h1>Employees</h1>
+		<p>{{ pagination.total }} total employee(s)</p>
+	</div>
+	<a href="{{ url_for('main.new_employee') }}" class="btn-primary">+ Add Employee</a>
+</div>
+
+<div class="card">
+	{% if pagination.total == 0 %}
+	<div class="empty-state">
+		<p>No employees yet.</p>
+	</div>
+	{% else %}
+	<table>
+		<thead>
+			<tr>
+				<th>Name</th>
+				<th>Email</th>
+				<th>Department</th>
+				<th>Job Title</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for employee in pagination.items %}
+			<tr>
+				<td><strong>{{ employee.name }}</strong></td>
+				<td>{{ employee.email }}</td>
+				<td>{% if employee.department %}<span class="badge">{{ employee.department }}</span>{% else %}—{% endif %}</td>
+				<td>{{ employee.job_title or '—' }}</td>
+				<td>
+					<a href="{{ url_for('main.edit_employee', id=employee.id) }}" class="btn-sm btn-edit">Edit</a>
+					<a href="{{ url_for('main.delete_employee', id=employee.id) }}" class="btn-sm btn-delete">Delete</a>
+				</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+	{% endif %} {% if pagination.pages > 1 %}
+	<div class="pagination">
+		<div>
+			{% if pagination.has_prev %}
+			<a href="?page={{ pagination.prev_num }}" class="page-btn">← Previous</a>
+			{% else %}
+			<span class="page-btn disabled">← Previous</span>
+			{% endif %}
+		</div>
+
+		<span>Page {{ pagination.page }} of {{ pagination.pages }}</span>
+
+		<div>
+			{% if pagination.has_next %}
+			<a href="?page={{ pagination.next_num }}" class="page-btn">Next →</a>
+			{% else %}
+			<span class="page-btn disabled">Next →</span>
+			{% endif %}
+		</div>
+	</div>
+	{% endif %}
+</div>
+{% endblock %}
